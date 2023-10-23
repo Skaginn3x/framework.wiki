@@ -19,6 +19,13 @@ Let's get to it.
 
 Follow the instructions on [windows-wsl](https://learn.microsoft.com/en-us/windows/wsl/install) or open powershell and run the following command
 
+Check that version of wsl is compliant for the following steps, minimum required is 0.67.6. Please update you have too old   
+```powershell
+```
+
+
 ```powershell
 wsl --install 
 ```
+
+Next up, enable [systemd](https://github.com/systemd/systemd/) in our environment:
