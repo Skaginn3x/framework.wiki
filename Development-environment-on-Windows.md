@@ -94,20 +94,27 @@ sudo reboot
 ```
 
 
-Download the latest release of `tfc`
+Download and install the latest release of `tfc`
 ```bash
+sudo apt update
+sudo apt install curl wget
 curl -s https://api.github.com/repos/skaginn3x/framework/releases/latest \
                               | grep "tfc-framework-release-x86_64.deb" \
                               | cut -d : -f 2,3 \
                               | tr -d \" \
                               | wget -qi -
+sudo apt install ./tfc-framework-release-x86_64.deb
 ```
+
 
 Start ipc-ruler 
 ```bash
-sudo systemctl enable --now ipc-ruler
+sudo systemctl enable --now ipc-ruler@def.service
 ```
 
-
+Check its status
+```bash
+sudo systemctl status ipc-ruler@def.service
+```
 
  
