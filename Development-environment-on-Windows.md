@@ -21,11 +21,46 @@ Follow the instructions on [windows-wsl](https://learn.microsoft.com/en-us/windo
 
 Check that version of wsl is compliant for the following steps, minimum required is 0.67.6. Please update you have too old   
 ```powershell
+wsl --version
 ```
 
 
 ```powershell
-wsl --install 
+wsl --install Debian
 ```
 
-Next up, enable [systemd](https://github.com/systemd/systemd/) in our environment:
+Now you should be inside the Linux environment, if not enter it by running `wsl` in powershell, enable [systemd](https://github.com/systemd/systemd/) in our environment:
+
+```bash
+sudo nano /etc/wsl.conf # write the following text, CTRL+O to save and CTRL+X to exit.
+
+[boot]
+systemd=true
+```
+
+Now shutdown the Linux environment, run `exit` inside it and then the following `wsl --shutdown` in the powershell window.
+
+Turn back on wsl by running `wsl`.
+
+Verify systemd by running `top` and `PID 1` should be systemd, CTRL+C to exit.
+
+Update the environment 
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+Install cockpit 
+```bash
+sudo apt install cockpit
+```
+
+Enable cockpit
+```bash
+sudo systemctl enable --now cockpit.socket
+```
+
+Reboot environment
+```bash
+sudo reboot
+```
