@@ -64,3 +64,50 @@ Reboot environment
 ```bash
 sudo reboot
 ```
+
+Run `wsl` again
+```powershell
+wsl
+```
+
+Fetch the IP address of `eth0`
+```bash
+ip addr
+```
+
+Login to the <ip>:9090 in your preferred browser.
+You should be able to login 
+
+Now let's change the Debian to rolling release,
+
+```bash
+sudo nano /etc/apt/sources.list # Add the following line, CTRL+O to save and CTRL+X to exit. 
+
+deb http://deb.debian.org/debian testing main
+```
+
+Update and restart
+```bash
+sudo apt update
+sudo apt upgrade
+sudo reboot
+```
+
+
+Download the latest release of `tfc`
+```bash
+curl -s https://api.github.com/repos/skaginn3x/framework/releases/latest \
+                              | grep "tfc-framework-release-x86_64.deb" \
+                              | cut -d : -f 2,3 \
+                              | tr -d \" \
+                              | wget -qi -
+```
+
+Start ipc-ruler 
+```bash
+sudo systemctl enable --now ipc-ruler
+```
+
+
+
+ 
